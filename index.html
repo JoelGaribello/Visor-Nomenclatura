@@ -20,33 +20,15 @@
             padding: 0;
             margin: 0;
         }
-        /* Estilo del título visible sobre el mapa */
-        #map-title {
-            position: fixed;
-            top: 10px;
-            left: 60px; /* deja espacio al control de zoom */
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 8px 14px;
-            border-radius: 4px;
-            box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-        }
         </style>
-        <title>Visor de nomenclatura de Calidonia</title>
+        <title></title>
     </head>
     <body>
         <div id="map">
         </div>
-        <!-- Título visible sobre el mapa -->
-        <div id="map-title">Visor de nomenclatura de Calidonia</div>
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
-        <script src="js/multi-style-layer.js"></script>
         <script src="js/leaflet.rotatedMarker.js"></script>
         <script src="js/leaflet.pattern.js"></script>
         <script src="js/leaflet-hash.js"></script>
@@ -183,45 +165,27 @@
             return {
                 pane: 'pane_Calles_Calidonia_1',
                 opacity: 1,
-                color: 'rgba(247,247,247,1.0)',
+                color: 'rgba(250,255,57,1.0)',
                 dashArray: '',
                 lineCap: 'square',
                 lineJoin: 'bevel',
-                weight: 4.0,
+                weight: 3.0,
                 fillOpacity: 0,
-                interactive: true,
-            }
-        }
-        function style_Calles_Calidonia_1_1() {
-            return {
-                pane: 'pane_Calles_Calidonia_1',
                 interactive: true,
             }
         }
         map.createPane('pane_Calles_Calidonia_1');
         map.getPane('pane_Calles_Calidonia_1').style.zIndex = 401;
         map.getPane('pane_Calles_Calidonia_1').style['mix-blend-mode'] = 'normal';
-        var layer_Calles_Calidonia_1 = new L.geoJson.multiStyle(json_Calles_Calidonia_1, {
+        var layer_Calles_Calidonia_1 = new L.geoJson(json_Calles_Calidonia_1, {
             attribution: '',
             interactive: true,
             dataVar: 'json_Calles_Calidonia_1',
             layerName: 'layer_Calles_Calidonia_1',
             pane: 'pane_Calles_Calidonia_1',
             onEachFeature: pop_Calles_Calidonia_1,
-            pointToLayers: [function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.circleMarker(latlng, style_Calles_Calidonia_1_0(feature));
-            },function (feature, latlng) {
-                var context = {
-                    feature: feature,
-                    variables: {}
-                };
-                return L.circleMarker(latlng, style_Calles_Calidonia_1_1(feature));
-            },
-        ]});
+            style: style_Calles_Calidonia_1_0,
+        });
         bounds_group.addLayer(layer_Calles_Calidonia_1);
         map.addLayer(layer_Calles_Calidonia_1);
         function pop_Edificios__2(feature, layer) {
